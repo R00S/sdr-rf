@@ -1,0 +1,46 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SDR RF receiver",
+        "description": "The dongle can be served by rtl_tcp (an add-on, or another machine) or be attached to the machine running Home Assistant. Samples are demodulated as OOK and published through Radio frequency, so other integrations can hear real air.",
+        "data": {
+          "source": "Where the samples come from",
+          "host": "rtl_tcp host",
+          "port": "rtl_tcp port",
+          "frequency": "Frequency (Hz)",
+          "sample_rate": "Sample rate (samples/s)",
+          "gain": "Gain (dB, 0 = automatic)"
+        },
+        "data_description": {
+          "source": "rtl_tcp works on Home Assistant OS; a local dongle needs librtlsdr in the Home Assistant container.",
+          "frequency": "The centre frequency to tune to. 433920000 is the 433.92 MHz band.",
+          "sample_rate": "1.024 MS/s gives one sample per microsecond. Higher rates are finer but heavier.",
+          "gain": "Leave at 0 for automatic gain, or set a fixed value the dongle supports."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No rtl_tcp server answered on that host and port.",
+      "usb_unavailable": "This installation cannot open a local SDR (librtlsdr or pyrtlsdr is missing). Use rtl_tcp instead."
+    },
+    "abort": {
+      "already_configured": "This receiver is already configured."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "rtl_tcp": "rtl_tcp server",
+        "usb": "Dongle attached to Home Assistant"
+      }
+    }
+  },
+  "entity": {
+    "radio_frequency": {
+      "receiver": {
+        "name": "OOK receiver"
+      }
+    }
+  }
+}
