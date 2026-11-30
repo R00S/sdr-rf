@@ -109,4 +109,4 @@ agents working here; `CHORES.md` lists the mechanical release tasks.
 
 ## License
 
-BSD 3-Clause. See `LICENSE.md`.
+BSD 3-Clause. See `LICENSE`.
