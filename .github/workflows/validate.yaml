@@ -1,0 +1,51 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hassfest:
+    name: hassfest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
+
+  hacs:
+    name: HACS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hacs/action@main
+        with:
+          category: integration
+
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install numpy pyflakes
+      - name: Demodulator (synthetic IQ)
+        run: python tests/test_demod.py
+      - name: rtl_tcp client
+        run: python tests/test_rtl_tcp.py
+      - name: Lint
+        run: >-
+          python -m pyflakes
+          custom_components/sdr_rf/demod.py
+          custom_components/sdr_rf/sources.py
+          custom_components/sdr_rf/const.py
+          tests/test_demod.py
+          tests/test_rtl_tcp.py
