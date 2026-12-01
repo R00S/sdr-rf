@@ -83,3 +83,50 @@ attributes, and fires `sdr_rf_frame` on the bus for debugging.
 - No protocol decoding: frames are timings, naming them is the consumer's job.
 - No add-on, no MQTT, no FSK.
 - No options flow in 1.0.0.0; changing a setting means re-adding the entry.
+
+## 1.0.0.1 — hassfest and the HACS store checks
+
+**Branch:** `main` · **Date:** 2026-12-01
+**Type:** packaging metadata, no runtime change
+
+Run #6 of `Validate` (commit `254b1c1`, the weekly `schedule` cron) failed two
+of its three jobs while the code itself passed: `tests` was green.
+
+### hassfest — `Invalid manifest: not a valid option at 'homeassistant'`
+
+`manifest.json` carried `"homeassistant": "2026.5.0"` to state the minimum
+Core. Home Assistant validates a custom manifest against
+`CUSTOM_INTEGRATION_MANIFEST_SCHEMA` in `script/hassfest/manifest.py`, and that
+schema has no `homeassistant` key at all, so every unknown key is rejected with
+that message. The key had also broken the required order (`domain`, `name`,
+then alphabetical: it sat after `issue_tracker`).
+
+Removed. The minimum version lives in `hacs.json` — where HACS and the
+Marketplace read it — and was already there, still `2026.5.0`.
+
+### HACS — 2 of 10 checks failed
+
+- `topics`: the repository had none. Set to `home-assistant`, `hacs`,
+  `integration`, `radio-frequency`, `rtl-sdr`, `433mhz`, `ook` (repository
+  settings, not a file).
+- `brands`: no brand assets. Added
+  `custom_components/sdr_rf/brand/icon.png` (256×256): a white antenna with
+  three wave arcs and a teal accent on a navy disc, no text.
+
+One warning is left on purpose: the manifest has no `categories`. For a custom
+integration it is optional and hassfest only warns; a guessed category would
+warn as unknown instead, so nothing is gained by inventing one.
+
+### Verification
+
+- `manifest.json` parses, has no `homeassistant` key, and its keys are
+  `domain`, `name`, then alphabetical — the order hassfest enforces.
+- `python tests/test_demod.py` — ALL PASSED.
+- `python tests/test_rtl_tcp.py` — ALL PASSED.
+- `python -m pyflakes …` on `demod.py`, `sources.py`, `const.py` and both test
+  files — clean.
+- `hassfest` on the pushed manifest: green (run #7).
+
+Integration code, `strings.json`, `translations/en.json` and the entity
+behaviour are untouched; version is `1.0.0.1` so Home Assistant and HACS see a
+new load gate.
