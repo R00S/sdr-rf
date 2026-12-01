@@ -1,6 +1,9 @@
 {
   "domain": "sdr_rf",
   "name": "SDR RF",
+  "categories": [
+    "hubs_protocols"
+  ],
   "codeowners": [
     "@R00S"
   ],
@@ -16,5 +19,5 @@
     "numpy>=1.26",
     "pyrtlsdr==0.3.0"
   ],
-  "version": "1.0.0.1"
+  "version": "1.0.0.2"
 }
