@@ -130,3 +130,31 @@ warn as unknown instead, so nothing is gained by inventing one.
 Integration code, `strings.json`, `translations/en.json` and the entity
 behaviour are untouched; version is `1.0.0.1` so Home Assistant and HACS see a
 new load gate.
+
+## 1.0.0.2 — an integration category
+
+**Branch:** `main` · **Date:** 2026-12-01
+**Type:** manifest metadata, no runtime change
+
+1.0.0.1 left the HACS and hassfest runs green, except for one warning: the
+manifest had no `categories`, so the catalog had nothing to file the
+integration under.
+
+`categories: ["hubs_protocols"]` — Hubs & protocols, "smart home hubs and radio
+protocols that each bring in many kinds of devices". That is what this is: one
+radio receiver that any consumer integration subscribes to. The value is a key
+from `integration_category` in
+`homeassistant/components/homeassistant/strings.json`. A subcategory is only
+used when one clearly fits, and none does here — `wireless_protocols` would
+name a protocol this repository does not implement.
+
+### Verification
+
+- `manifest.json` parses; keys are `domain`, `name`, then alphabetical, with
+  `categories` first.
+- `categories` holds one known key, so hassfest has nothing to warn about and
+  the HACS `integration_categories` check stops warning too.
+- No code touched, so both test suites and pyflakes behave exactly as in
+  1.0.0.1.
+
+Version `1.0.0.2` so Home Assistant and HACS see a new load gate.
